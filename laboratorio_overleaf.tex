@@ -1,0 +1,228 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[portuguese]{babel}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+
+\geometry{margin=2cm}
+
+\title{\Large \textbf{T198 – Construção e Análise de Algoritmos}\\
+\vspace{0.5cm}
+\large AV2 - Laboratório 01\\
+\normalsize Exercício 1 - Análise de Complexidade Algorítmica}
+
+\author{
+Alunas:\\
+Lara Guerra Vilela Veloso - 2410530\\
+Isadora Ferreira Neves Rios - 2417195
+}
+
+\date{Setembro de 2025}
+
+\begin{document}
+\maketitle
+
+\section{Resultados Experimentais}
+
+\subsection{Dados Coletados}
+Os diferentes métodos foram implementados para computar o valor de $4n^4$, utilizando diferentes estratégias algorítmicas. Os resultados obtidos estão apresentados na Tabela~\ref{tab:resultados}.
+
+\begin{table}[H]
+\centering
+\caption{Tempos de execução (ms) para cada método implementado}
+\label{tab:resultados}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+\textbf{n} & \textbf{metodo1} & \textbf{metodo2} & \textbf{metodo3} & \textbf{metodo4} & \textbf{metodo5} \\
+\midrule
+0 & 12 & 3 & 68 & 2 & 2 \\
+1 & 10 & 14 & 6 & 75 & 3 \\
+2 & 11 & 30 & 18 & 271 & 14 \\
+3 & 12 & 47 & 22 & 586 & 53 \\
+4 & 11 & 65 & 35 & - & - \\
+5 & 8 & 82 & 38 & - & - \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Gráficos}
+
+\subsection{Comparação Geral dos Métodos}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{grafico1.pdf}
+\caption{Comparação de Tempos de Execução - Análise de Complexidade Algorítmica}
+\label{fig:geral}
+\end{figure}
+
+\subsection{Análise do Passo 5: metodo2 vs metodo3}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{grafico2.pdf}
+\caption{Impacto do Sleep: metodo2 (10ms) vs metodo3 (1ms)}
+\label{fig:passo5}
+\end{figure}
+
+\subsection{Análise do Passo 6: metodo4 vs metodo5}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{grafico3.pdf}
+\caption{Crescimento Quadrático vs Cúbico: metodo4 vs metodo5}
+\label{fig:passo6}
+\end{figure}
+
+\section{Análise de Complexidade (Passo 3)}
+
+Esta seção apresenta a análise de complexidade temporal para cada um dos métodos implementados, desconsiderando as instruções de \textit{try-catch} e rastreamento de tempo.
+
+\subsection{metodo1: Complexidade O(1) - Constante}
+\textbf{Análise:} O método executa sempre um número fixo de 4 iterações, independente do valor de n.
+
+\textbf{Justificativa:} O loop \texttt{for (i = 1; i <= 4; i++)} sempre executa exatamente 4 vezes, caracterizando uma complexidade constante.
+
+\textbf{Estrutura algorítmica:}
+\begin{itemize}
+    \item Termo: $n^4$ (calculado uma vez)
+    \item Loop: 4 iterações fixas
+    \item Operações por iteração: adição + sleep
+\end{itemize}
+
+\subsection{metodo2: Complexidade O(n) - Linear}
+\textbf{Análise:} Possui um único loop que executa n vezes.
+
+\textbf{Justificativa:} O loop \texttt{for (i = 1; i <= n; i++)} executa n iterações, resultando em crescimento linear.
+
+\textbf{Estrutura algorítmica:}
+\begin{itemize}
+    \item Termo: $4n^3$ (calculado uma vez)
+    \item Loop: n iterações
+    \item Operações totais: O(n)
+\end{itemize}
+
+\subsection{metodo3: Complexidade O(n) - Linear}
+\textbf{Análise:} Executa $4 \times n$ operações através de loops aninhados com um loop externo fixo.
+
+\textbf{Justificativa:} Loop externo executa 4 vezes (constante), loop interno executa n vezes, resultando em $4n = O(n)$ operações.
+
+\textbf{Estrutura algorítmica:}
+\begin{itemize}
+    \item Termo: $n^3$ (calculado uma vez)
+    \item Loops aninhados: 4 × n iterações
+    \item Operações totais: O(n)
+\end{itemize}
+
+\subsection{metodo4: Complexidade O($n^2$) - Quadrática}
+\textbf{Análise:} Possui dois loops aninhados que executam $2n \times 2n$ iterações.
+
+\textbf{Justificativa:} Os loops \texttt{for (i = 1; i <= 2*n; i++)} e \texttt{for (j = 1; j <= 2*n; j++)} resultam em $(2n)^2 = 4n^2 = O(n^2)$ operações.
+
+\textbf{Estrutura algorítmica:}
+\begin{itemize}
+    \item Termo: $n^2$ (calculado uma vez)
+    \item Loops aninhados: $(2n)^2$ iterações
+    \item Operações totais: O($n^2$)
+\end{itemize}
+
+\subsection{metodo5: Complexidade O($n^3$) - Cúbica}
+\textbf{Análise:} Possui três loops aninhados que executam $n \times n \times n$ iterações.
+
+\textbf{Justificativa:} Os três loops aninhados resultam em $n^3$ operações, caracterizando crescimento cúbico.
+
+\textbf{Estrutura algorítmica:}
+\begin{itemize}
+    \item Termo: $4n$ (calculado uma vez)
+    \item Loops aninhados: $n^3$ iterações
+    \item Operações totais: O($n^3$)
+\end{itemize}
+
+\section{Respostas às Questões}
+
+\subsection{Passo 4: Variação no metodo1 (5\%)}
+\textbf{Questão:} Explicar a que se deve a variação de tempo de execução para o método metodo1.
+
+\textbf{Resposta:} A pequena variação observada no metodo1 (entre 8ms e 12ms) deve-se a fatores externos do sistema operacional, uma vez que o método possui complexidade O(1) e deveria apresentar tempo constante. As variações são causadas por:
+
+\begin{itemize}
+    \item \textbf{Interrupções do sistema operacional:} Outros processos competindo por recursos
+    \item \textbf{Gerenciamento de processos:} Context switching e escalonamento de threads
+    \item \textbf{Cache do processador:} Variações no acesso à memória cache
+    \item \textbf{Precisão do timer:} Limitações na precisão do \texttt{System.currentTimeMillis()}
+\end{itemize}
+
+Essas variações são inevitáveis em sistemas multitarefa e não refletem mudanças na complexidade algorítmica.
+
+\subsection{Passo 5: Comparação metodo2 vs metodo3 (10\%)}
+\textbf{Questão:} Qual método tem melhor tempo de execução e explicar o comportamento após modificação do sleep.
+
+\textbf{Experimento Original:} Inicialmente, ambos os métodos possuem sleep(1ms).
+
+\textbf{Experimento Modificado:} metodo2 com sleep(10ms) e metodo3 mantendo sleep(1ms).
+
+\textbf{Resultados:}
+\begin{itemize}
+    \item \textbf{metodo2:} Crescimento de 14ms → 82ms (n=1 → n=5)
+    \item \textbf{metodo3:} Crescimento de 6ms → 38ms (n=1 → n=5)
+\end{itemize}
+
+\textbf{Conclusão:} metodo3 apresenta melhor desempenho no experimento modificado.
+
+\textbf{Explicação:} Ambos os métodos possuem complexidade O(n), mas diferem na constante multiplicativa:
+\begin{itemize}
+    \item \textbf{metodo2:} O(n) com sleep de 10ms por iteração = 10n ms
+    \item \textbf{metodo3:} O(n) com sleep de 1ms por iteração = 4n ms (4 iterações × n)
+\end{itemize}
+
+Para n suficientemente grande, metodo3 será sempre superior devido à menor constante multiplicativa (4 vs 10).
+
+\subsection{Passo 6: Comparação metodo4 vs metodo5 (10\%)}
+\textbf{Questão:} Qual método tem melhor tempo de execução e explicar o comportamento após modificação do sleep.
+
+\textbf{Experimento Modificado:} metodo4 com sleep(10ms) e metodo5 mantendo sleep(1ms).
+
+\textbf{Resultados:}
+\begin{itemize}
+    \item \textbf{metodo4:} Crescimento explosivo de 75ms → 586ms (n=1 → n=3)
+    \item \textbf{metodo5:} Crescimento controlado de 3ms → 53ms (n=1 → n=3)
+\end{itemize}
+
+\textbf{Análise por Faixas de n:}
+\begin{itemize}
+    \item \textbf{Para n pequenos (n ≤ 3):} metodo5 é superior
+    \item \textbf{Para n grandes:} O comportamento depende da relação entre as funções $4n^2 \times 10$ vs $n^3 \times 1$
+\end{itemize}
+
+\textbf{Explicação:} 
+\begin{itemize}
+    \item \textbf{metodo4:} O($n^2$) com sleep 10ms = $40n^2$ ms (considerando 4n² iterações)
+    \item \textbf{metodo5:} O($n^3$) com sleep 1ms = $n^3$ ms
+\end{itemize}
+
+O ponto de intersecção teórico ocorre quando $40n^2 = n^3$, ou seja, $n = 40$. Para valores de n menores que 40, metodo5 é superior. Para valores maiores, metodo4 se tornaria melhor, apesar da penalidade do sleep(10ms).
+
+\section{Integrantes da Equipe (Passo 7)}
+
+\begin{itemize}
+    \item \textbf{Lara Guerra Vilela Veloso - 2410530}
+    \item \textbf{Isadora Ferreira Neves Rios - 2417195}
+\end{itemize}
+
+Todos os integrantes participaram efetivamente na resolução deste laboratório, contribuindo com implementação, análise dos resultados e elaboração do relatório.
+
+\section{Conclusões}
+
+Este laboratório demonstrou empiricamente as diferenças entre complexidades algorítmicas teóricas (O(1), O(n), O($n^2$), O($n^3$)) e seus comportamentos práticos. Os experimentos confirmaram que:
+
+\begin{enumerate}
+    \item A complexidade teórica se reflete no comportamento prático dos algoritmos
+    \item Constantes multiplicativas podem influenciar significativamente o desempenho para valores pequenos de n
+    \item A simulação de diferentes velocidades de hardware (através do sleep) permite analisar o impacto de fatores externos no desempenho
+    \item Para valores grandes de n, a complexidade assintótica sempre prevalece sobre constantes multiplicativas
+\end{enumerate}
+
+Os resultados obtidos são consistentes com a teoria de análise de algoritmos e demonstram a importância da escolha adequada de algoritmos conforme o tamanho esperado da entrada.
+
+\end{document}
